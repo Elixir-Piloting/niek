@@ -152,7 +152,7 @@ npm start
 - [ ] Export functionality
 - [ ] Advanced analytics
 - [ ] Multi-language support
-- [ ] Mobile app
+
 
 ## License
 
