@@ -1,0 +1,57 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client"
+  output   = "../lib/generated"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Product {
+  registratienummer           Int       @id
+  soort                      String?
+  productnaam                 String
+  inschrijvingdatum           DateTime?
+  datum_uitgeschreven_ingetrokken DateTime?
+  handelsvergunninghouder     String?
+  afleverstatus               String?
+  farmaceutische_vorm         String?
+  procedure_nummer            String?
+  toedieningsweg              String?
+  spc_etiket_bijsluiter       String?
+  spc_wijzig_datum            DateTime?
+  public_assessment_report    String?
+  atcvet                      String?
+  webpagina_diergeneesmiddel  String?
+  doeldieren                  String?
+  wachttermijnen              String?
+  partijkeuringsen            String?
+  besluiten                  String?
+  active_ingredients          ActiveIngredient[]
+  createdAt                   DateTime  @default(now())
+  updatedAt                   DateTime  @updatedAt
+
+  @@index([productnaam])
+  @@index([afleverstatus])
+  @@index([farmaceutische_vorm])
+  @@index([toedieningsweg])
+  @@index([inschrijvingdatum])
+  @@index([spc_wijzig_datum])
+  @@index([doeldieren])
+  @@index([registratienummer, inschrijvingdatum])
+  @@index([registratienummer, spc_wijzig_datum])
+}
+
+model ActiveIngredient {
+  id                Int      @id @default(autoincrement())
+  productId         Int
+  werkzame_stoffen  String
+  atcvet            String?
+  product           Product  @relation(fields: [productId], references: [registratienummer], onDelete: Cascade)
+
+  @@index([productId])
+  @@index([werkzame_stoffen])
+}
